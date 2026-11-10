@@ -8,6 +8,10 @@ import json
 import os
 import re
 import socket
+try:
+    import readline
+except ImportError:
+    readline = None
 import subprocess
 import sys
 import urllib.parse
@@ -67,6 +71,27 @@ def clean_text(value):
     value = re.sub(r"(?i)<br\s*/?>", "\n", value)
     value = re.sub(r"<[^>]+>", "", value)
     return value.strip()
+
+
+def is_power_command(command):
+    for part in re.split(r"\s*(?:;|&&|\|\|)\s*", command):
+        words = part.split()
+        while words:
+            name = os.path.basename(words[0].strip("'\""))
+            if name in ("sudo", "doas", "busybox", "env") or name.startswith("-"):
+                words.pop(0)
+                continue
+            break
+        if not words:
+            continue
+        name = os.path.basename(words[0].strip("'\""))
+        if name in ("reboot", "shutdown", "poweroff", "halt", "kexec"):
+            return True
+        if name in ("init", "telinit") and any(word in ("0", "6") for word in words[1:]):
+            return True
+        if name == "systemctl" and any(word in ("reboot", "poweroff", "halt") for word in words[1:]):
+            return True
+    return False
 
 
 def rce_exec(base, command, timeout):
@@ -234,6 +259,8 @@ def telnet_shell(host, password, key):
 
 def rce_shell(base, host, timeout):
     print("RCE shell：命令以 root 权限执行，输入 exit 退出。")
+    if readline:
+        readline.set_history_length(1000)
     while True:
         try:
             line = input("rce@%s:/# " % host)
@@ -246,6 +273,10 @@ def rce_shell(base, host, timeout):
         if not line.strip():
             continue
         if line.strip() in ("exit", "quit"):
+            return 0
+        if is_power_command(line):
+            rce_exec(base, line, min(timeout, 5))
+            print("服务器已重启或已关机，脚本已退出，请稍后再重试。")
             return 0
         status, output = rce_exec(base, line, timeout)
         if output:

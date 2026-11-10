@@ -14,6 +14,7 @@ export TARGET TARGET_USER TARGET_PASS TELNET_KEY
 
 CODE=$(cat <<'PY'
 import os
+import re
 import select
 import socket
 import sys
@@ -35,6 +36,27 @@ def connect():
         return socket.create_connection((host, port), 10)
     except OSError:
         return None
+
+
+def is_power_command(command):
+    for part in re.split(r"\s*(?:;|&&|\|\|)\s*", command):
+        words = part.split()
+        while words:
+            name = os.path.basename(words[0].strip("'\""))
+            if name in ("sudo", "doas", "busybox", "env") or name.startswith("-"):
+                words.pop(0)
+                continue
+            break
+        if not words:
+            continue
+        name = os.path.basename(words[0].strip("'\""))
+        if name in ("reboot", "shutdown", "poweroff", "halt", "kexec"):
+            return True
+        if name in ("init", "telinit") and any(word in ("0", "6") for word in words[1:]):
+            return True
+        if name == "systemctl" and any(word in ("reboot", "poweroff", "halt") for word in words[1:]):
+            return True
+    return False
 
 
 sock = connect()
@@ -160,6 +182,13 @@ old = None
 if interactive:
     old = termios.tcgetattr(0)
     tty.setraw(0)
+line = bytearray()
+history = []
+hist_index = 0
+saved_line = b""
+esc = b""
+power_exit = False
+stop = False
 try:
     while True:
         r, _, _ = select.select([sock, sys.stdin], [], [], 0.5)
@@ -187,17 +216,83 @@ try:
                         sys.stdout.buffer.write(c2)
                         sys.stdout.buffer.flush()
                 break
-            if data == b"\x1d":
+            for raw in data:
+                b = bytes((raw,))
+                if esc:
+                    esc += b
+                    if esc in (b"\x1b[A", b"\x1bOA"):
+                        if history:
+                            if hist_index == len(history):
+                                saved_line = bytes(line)
+                            if hist_index > 0:
+                                hist_index -= 1
+                                line[:] = history[hist_index]
+                                sock.sendall(b"\x15" + bytes(line))
+                        esc = b""
+                        continue
+                    if esc in (b"\x1b[B", b"\x1bOB"):
+                        if hist_index < len(history):
+                            hist_index += 1
+                            next_line = history[hist_index] if hist_index < len(history) else saved_line
+                            line[:] = next_line
+                            sock.sendall(b"\x15" + next_line)
+                        esc = b""
+                        continue
+                    if len(esc) >= 2 and esc[1:2] not in (b"[", b"O"):
+                        sock.sendall(esc)
+                        esc = b""
+                        continue
+                    if len(esc) >= 3:
+                        sock.sendall(esc)
+                        esc = b""
+                    continue
+                if b == b"\x1b":
+                    esc = b
+                    continue
+                if b == b"\x1d":
+                    stop = True
+                    break
+                if b in (b"\x7f", b"\x08"):
+                    if line:
+                        line.pop()
+                        sock.sendall(b)
+                    continue
+                if b == b"\x15":
+                    line.clear()
+                    sock.sendall(b)
+                    continue
+                if b == b"\x03":
+                    line.clear()
+                    sock.sendall(b)
+                    hist_index = len(history)
+                    continue
+                if b in (b"\r", b"\n"):
+                    command = bytes(line).decode("utf-8", "replace")
+                    try:
+                        sock.sendall(b"\r\n")
+                    except OSError:
+                        pass
+                    if command.strip():
+                        history.append(bytes(line))
+                        if len(history) > 1000:
+                            del history[0]
+                    if is_power_command(command):
+                        power_exit = True
+                        break
+                    line.clear()
+                    hist_index = len(history)
+                    saved_line = b""
+                    continue
+                line.append(raw)
+                sock.sendall(b)
+            if stop or power_exit:
                 break
-            if data == b"\r":
-                data = b"\r\n"
-            elif not interactive:
-                data = data.replace(b"\n", b"\r\n")
-            sock.sendall(data)
 finally:
     if old is not None:
         termios.tcsetattr(0, termios.TCSADRAIN, old)
     sock.close()
+if power_exit:
+    print("服务器已重启或已关机，脚本已退出，请稍后再重试。")
 PY
 )
 

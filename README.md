@@ -16,10 +16,6 @@ FiberHome SR1041D 路由器 Web 管理界面的预认证信息泄露、root 命�
 
 > 后台登录密码请查看设备背面标签。本仓库不包含任何设备密码、telnet key、MAC 地址、序列号、配置文件、会话数据或固件备份。
 
-## 搜索关键词
-
-FiberHome SR1041D、烽火 SR1041D、SR1041D_R1A、RP0100、中国联通路由器、联通路由器漏洞、路由器预认证 RCE、路由器信息泄露、router exploit、FiberHome router vulnerability、China Unicom router、MIPS router、IoT security。
-
 ## 漏洞概述
 
 ### 1. 预认证信息泄露

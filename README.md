@@ -78,7 +78,7 @@ key 是设备相关值。端口 23 已经开启时不需要此接口。
 python3 autopwn.py
 ```
 
-会先提示 `请输入路由器 IP:`。如果没提取到账号，会继续提示 Web 用户名和密码；进入 shell 前会提示 root/telnet 密码，有 RCE 时直接回车则使用 RCE shell，没有 RCE 时回车跳过 shell。扫描结果保存到 `loot/<ip>-<时间>/`，按 `exit` 退出 shell。
+会先提示 `请输入路由器 IP：`。如果没提取到账号，会继续提示网页用户名和密码；网页登录成功后直接进入 RCE shell，不再询问 root/telnet 密码。只有在网页登录失败或未登录时，进入 shell 前才会提示 root/telnet 密码；有 RCE 时直接回车则使用 RCE shell，没有 RCE 时回车跳过 shell。扫描结果保存到 `loot/<ip>-<时间>/`，按 `exit` 退出 shell。常用默认值集中在 `autopwn.py` 顶部的 `默认IP`、`默认网页用户名`、`默认网页密码`、`默认root密码`、`默认telnet密钥`、`默认超时`、`默认输出目录`，留空则继续交互询问。
 
 纯命令行模式：
 
@@ -91,7 +91,7 @@ python3 autopwn.py 192.168.1.1 --telnet-key '<device-key>'
 python3 autopwn.py 192.168.1.1 --no-shell
 ```
 
-`--root-password` 会走 telnet shell；没有 root 密码时使用 RCE shell。`--show-secrets` 会把提取到的账号密码打印到终端；默认只写入 `loot/`。`report.json`、`credentials.txt` 和 `property.conf` 都保存在本地输出目录，目录权限为 700，文件权限为 600。`--interactive` 可以在带参数时强制补问缺失值。
+`--root-password` 会走 telnet shell；网页登录成功或没有 root 密码时使用 RCE shell。`--show-secrets` 会把提取到的账号密码打印到终端；默认只写入 `loot/`。`report.json`、`credentials.txt` 和 `property.conf` 都保存在本地输出目录，目录权限为 700，文件权限为 600。`--interactive` 可以在带参数时强制补问缺失值。
 
 ### 信息泄露
 

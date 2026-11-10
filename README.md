@@ -129,14 +129,19 @@ TELNET_KEY='<your-device-key>' ./scripts/target_shell.sh 192.168.1.1
 /var/InternetGatewayDevice/DeviceInfo/X_FH_Account/X_FH_WebUserInfo/property.conf
 ```
 
-读取并提取可打印字段：
+先在设备上把文件用 base64 输出：
 
 ```bash
-cat /var/InternetGatewayDevice/DeviceInfo/X_FH_Account/X_FH_WebUserInfo/property.conf \
-  | tr -c '[:print:]' '\n' | grep -a .
+cat /var/InternetGatewayDevice/DeviceInfo/X_FH_Account/X_FH_WebUserInfo/property.conf | base64
 ```
 
-输出中会出现 `WebSuperUsername`、`WebSuperPassword` 等字段，密码位于对应字段附近。也可以把文件用 `base64` 传出后在本地用 `strings` 解析。
+把输出复制到本地，再解码并提取可打印字段：
+
+```bash
+echo '<粘贴 base64 输出>' | base64 -d | strings -a
+```
+
+输出中会出现 `WebSuperUsername`、`WebSuperPassword` 等字段，密码位于对应字段附近。也可以直接把文件用其他方式传出后再解析。
 
 读取该文件需要 root 权限；预认证 `get_web_config` 只返回会话和基础信息，不包含该文件内容。
 

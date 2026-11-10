@@ -51,6 +51,7 @@ key 是设备相关值。端口 23 已经开启时不需要此接口。
 
 ```text
 .
+├── autopwn.py               # 一键扫描、登录并进入 shell
 ├── fh.py                    # AJAX 调用库
 ├── poc/
 │   ├── info_leak.py         # 预认证 get_web_config 信息泄露
@@ -68,6 +69,26 @@ key 是设备相关值。端口 23 已经开启时不需要此接口。
 ## 使用
 
 所有示例使用 `<router-ip>` 占位，请替换成你自己的设备地址。默认示例为 `192.168.1.1`。
+
+### 一键扫描
+
+```bash
+python3 autopwn.py 192.168.1.1
+```
+
+只给 IP 时会自动检测信息泄露、预认证 RCE、telnet 状态，通过 RCE 读取账号配置，尝试用提取到的 Web 账号登录，并把结果保存到 `loot/<ip>-<时间>/`。如果当前是终端，扫描完成后会进入 RCE shell；按 `exit` 退出。
+
+可选参数：
+
+```bash
+python3 autopwn.py 192.168.1.1 --web-user '<web-user>'
+python3 autopwn.py 192.168.1.1 --web-user '<web-user>' --web-password '<web-password>'
+python3 autopwn.py 192.168.1.1 --root-password '<root-password>'
+python3 autopwn.py 192.168.1.1 --telnet-key '<device-key>'
+python3 autopwn.py 192.168.1.1 --no-shell
+```
+
+`--root-password` 会走 telnet shell；没有 root 密码时使用 RCE shell。`--show-secrets` 会把提取到的账号密码打印到终端；默认只写入 `loot/`。`report.json`、`credentials.txt` 和 `property.conf` 都保存在本地输出目录，目录权限为 700，文件权限为 600。
 
 ### 信息泄露
 

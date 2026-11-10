@@ -121,6 +121,27 @@ TELNET_KEY='<your-device-key>' ./scripts/target_shell.sh 192.168.1.1
 
 如果端口 23 已关闭且没有提供 `TELNET_KEY`，脚本会退出；可以先通过 Web 界面、RCE 或其他方式开启 telnet，再重新执行。
 
+### 获取超级管理员密码（研究）
+
+在已获得 root shell 的授权设备上，Web 超级管理员凭据位于：
+
+```text
+/var/InternetGatewayDevice/DeviceInfo/X_FH_Account/X_FH_WebUserInfo/property.conf
+```
+
+读取并提取可打印字段：
+
+```bash
+cat /var/InternetGatewayDevice/DeviceInfo/X_FH_Account/X_FH_WebUserInfo/property.conf \
+  | tr -c '[:print:]' '\n' | grep -a .
+```
+
+输出中会出现 `WebSuperUsername`、`WebSuperPassword` 等字段，密码位于对应字段附近。也可以把文件用 `base64` 传出后在本地用 `strings` 解析。
+
+读取该文件需要 root 权限；预认证 `get_web_config` 只返回会话和基础信息，不包含该文件内容。
+
+> 输出包含明文凭据。不要提交、截图或公开该输出；仅在本人拥有或明确授权的设备上操作。
+
 ## 免责声明
 
 本项目仅用于本人拥有或已获得明确授权的设备、隔离实验网络和安全研究。请勿用于未经授权的设备或公网目标。使用本工具产生的一切后果由使用者自行承担。

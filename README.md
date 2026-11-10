@@ -91,7 +91,7 @@ python3 autopwn.py 192.168.1.1 --telnet-key '<device-key>'
 python3 autopwn.py 192.168.1.1 --no-shell
 ```
 
-`--root-password` 会走 telnet shell；网页登录成功或没有 root 密码时使用 RCE shell。`--show-secrets` 会把提取到的账号密码打印到终端；默认只写入 `loot/`。`report.json`、`credentials.txt` 和 `property.conf` 都保存在本地输出目录，目录权限为 700，文件权限为 600。`--interactive` 可以在带参数时强制补问缺失值。两个交互式 shell 都支持用 ↑/↓ 翻阅历史命令；输入关机或重启命令后，会提示服务器已重启或已关机、脚本已退出并请稍后再重试。RCE shell 会记住 `cd` 后的当前目录，提示符会同步显示路径。
+`--root-password` 会走 telnet shell；网页登录成功或没有 root 密码时使用 RCE shell。`--show-secrets` 会把提取到的账号密码打印到终端；默认只写入 `loot/`。`report.json`、`credentials.txt` 和 `property.conf` 都保存在本地输出目录，目录权限为 700，文件权限为 600。`--interactive` 可以在带参数时强制补问缺失值。两个交互式 shell 都支持用 ↑/↓ 翻阅历史命令；输入关机或重启命令后，会提示服务器已重启或已关机、脚本已退出并请稍后再重试。RCE shell 会记住 `cd` 后的当前目录，提示符会同步显示路径。同一个 IP 且网页登录用户名/密码相同时，会复用已有的 `loot/<ip>-...` 目录并更新其中的扫描结果；用户名或密码变化时才创建新目录。
 
 ### 信息泄露
 

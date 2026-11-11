@@ -25,7 +25,7 @@ FiberHome SR1041D 路由器 Web 管理界面的预认证信息泄露、root 命�
 - 格式：SquashFS 4.0，xz
 - SHA256：`52056da0f90a74f27a3ef8e30725f944099ad21a39456756e2b8f2640edf6ccc`
 
-该文件是 rootfs 分区镜像，不是完整刷机包。测试的官方固件升级后，预认证信息泄露、root 命令执行和 telnet 接口仍然存在。详见 [docs/firmware.md](docs/firmware.md)。
+该文件是 rootfs 分区镜像，不是完整刷机包，不能直接用于官方升级页面。设备可直接通过官方 Web 管理页的升级页面升级官方固件；本次验证是在官方升级流程完成后进行的，预认证信息泄露、root 命令执行和 telnet 接口仍然存在。详见 [docs/firmware.md](docs/firmware.md)。
 
 ## 漏洞概述
 

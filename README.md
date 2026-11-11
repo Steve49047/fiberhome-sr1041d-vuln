@@ -16,16 +16,28 @@ FiberHome SR1041D 路由器 Web 管理界面的预认证信息泄露、root 命�
 
 ## 固件样本
 
-已上传测试固件的 rootfs 分区镜像：
+已上传测试固件：完整升级镜像、rootfs 分区镜像、备份脚本和备份说明。
 
 - Release：<https://github.com/Steve49047/fiberhome-sr1041d-vuln/releases/tag/firmware-rp0100>
+- 完整固件：`RP0104_20221127225651.img`
+- 大小：`22,733,320` 字节
+- SHA256：`97073f94e8accfeb5a54dedcbf7eb5fc5fe0fc85cc4a29660fec705fc5807f89`
+- 文件头包含：`SR1041D_R1A`、`WKE2.134.285F1A`、`RP0104`、`RP2114V2.2.1`、`rtl8198d`
+- 按固件来源说明，可直接通过官方 Web 升级页面升级；该固件用于移动定制版转联通定制版。
+- 备份脚本：`fw_backup.py`
+- 备份说明：[docs/firmware-backup.md](docs/firmware-backup.md)
+
+如果设备是移动定制版，可以先测试文档中的漏洞是否存在。测试的官方升级完成后，预认证信息泄露、root 命令执行和 telnet 接口仍然存在。刷机前请先确认硬件版本并完整备份，刷机风险自负。
+
+另外还包含 rootfs 分区镜像：
+
 - 资产：`mtdblock9_rootfs.bin`
 - 来源：`/dev/mtdblock9`
 - 大小：`12,697,600` 字节
 - 格式：SquashFS 4.0，xz
 - SHA256：`52056da0f90a74f27a3ef8e30725f944099ad21a39456756e2b8f2640edf6ccc`
 
-该文件是 rootfs 分区镜像，不是完整刷机包，不能直接用于官方升级页面。设备可直接通过官方 Web 管理页的升级页面升级官方固件；本次验证是在官方升级流程完成后进行的，预认证信息泄露、root 命令执行和 telnet 接口仍然存在。详见 [docs/firmware.md](docs/firmware.md)。
+rootfs 镜像不是完整刷机包，不能直接用于官方升级页面。详见 [docs/firmware.md](docs/firmware.md)。
 
 ## 漏洞概述
 

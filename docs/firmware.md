@@ -1,6 +1,17 @@
 # 固件样本
 
-## firmware-rp0100
+## RP0104 完整固件
+
+- 文件：`RP0104_20221127225651.img`
+- 大小：`22,733,320` 字节
+- SHA256：`97073f94e8accfeb5a54dedcbf7eb5fc5fe0fc85cc4a29660fec705fc5807f89`
+- 文件头：`SR1041D_R1A` / `WKE2.134.285F1A` / `RP0104` / `RP2114V2.2.1` / `rtl8198d`
+- 按固件来源说明，可直接通过官方 Web 升级页面升级。
+- 按固件来源说明，该固件用于移动定制版转联通定制版。
+- 测试的官方升级后，预认证信息泄露、root RCE 和 telnet 接口仍然存在。
+- 备份方法见 [firmware-backup.md](firmware-backup.md)。
+
+## firmware-rp0100 rootfs
 
 - Release：<https://github.com/Steve49047/fiberhome-sr1041d-vuln/releases/tag/firmware-rp0100>
 - 资产：`mtdblock9_rootfs.bin`

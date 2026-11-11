@@ -14,6 +14,19 @@ FiberHome SR1041D 路由器 Web 管理界面的预认证信息泄露、root 命�
 
 验证版本为上述版本；RP0102、RP0104 等其他版本未验证。
 
+## 固件样本
+
+已上传测试固件的 rootfs 分区镜像：
+
+- Release：<https://github.com/Steve49047/fiberhome-sr1041d-vuln/releases/tag/firmware-rp0100>
+- 资产：`mtdblock9_rootfs.bin`
+- 来源：`/dev/mtdblock9`
+- 大小：`12,697,600` 字节
+- 格式：SquashFS 4.0，xz
+- SHA256：`52056da0f90a74f27a3ef8e30725f944099ad21a39456756e2b8f2640edf6ccc`
+
+该文件是 rootfs 分区镜像，不是完整刷机包。测试的官方固件升级后，预认证信息泄露、root 命令执行和 telnet 接口仍然存在。详见 [docs/firmware.md](docs/firmware.md)。
+
 ## 漏洞概述
 
 ### 1. 预认证信息泄露

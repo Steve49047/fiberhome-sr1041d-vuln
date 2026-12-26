@@ -1,29 +1,42 @@
-自定义许可证（Custom License）
+Custom License
 
 Copyright (c) 2026 Steve49047
-项目出处：https://github.com/Steve49047/fiberhome-sr1041d-vuln
+Project source: https://github.com/Steve49047/fiberhome-sr1041d-vuln
 
-一、允许的用途
-1. 允许个人学习、研究、测试等私人及非商业用途，可自由使用、复制、修改本项目。
-2. 允许在非商业项目中引用、修改和分发本项目。
+1. Permitted Uses
+   1.1 Personal, educational, research, and testing use is permitted. You may
+       freely use, copy, and modify this project for private and non-commercial
+       purposes.
+   1.2 You may reference, modify, and distribute this project in non-commercial
+       projects.
 
-二、署名要求
-在任何情况下使用、复制、修改或分发本项目的全部或部分内容（包括代码、文档、
-固件及其衍生作品），均须保留作者署名并注明原始出处：
-  - 作者：Steve49047
-  - 出处：https://github.com/Steve49047/fiberhome-sr1041d-vuln
-  - 本许可证的完整副本须随副本或衍生作品一并提供。
+2. Attribution Requirement
+   In all cases, when using, copying, modifying, or distributing all or any part
+   of this project (including code, documentation, firmware, and derivative
+   works), you must retain the author's attribution and clearly state the
+   original source:
+     - Author: Steve49047
+     - Source: https://github.com/Steve49047/fiberhome-sr1041d-vuln
+   A complete copy of this license must be included with any copy or derivative
+   work.
 
-三、商业使用限制
-1. 未经作者事先书面授权，禁止将本项目用于任何商业用途，包括但不限于销售、
-   收费服务、商业产品集成、以营利为目的的分发或部署。
-2. 如需商业使用，须事先取得作者授权，并明确标注原始出处及作者信息。
-   必要时请联系作者获取授权。
+3. Commercial Use Restriction
+   3.1 Without the prior written permission of the author, you may not use this
+       project for any commercial purpose, including but not limited to selling,
+       paid services, integration into commercial products, or distribution or
+       deployment for profit.
+   3.2 Commercial use requires prior authorization from the author and must
+       clearly indicate the original source and author. Contact the author to
+       obtain permission when necessary.
 
-四、免责声明
-本项目仅供合法的安全研究与自有设备测试使用。使用者应自行确保其行为符合
-当地法律法规，不得用于任何未经授权的攻击或非法用途。因使用本项目造成的
-任何直接或间接损失、法律责任，均由使用者自行承担，作者不承担任何责任。
+4. Disclaimer
+   This project is provided for lawful security research and testing on devices
+   you own only. Users are responsible for ensuring their actions comply with
+   applicable laws and regulations, and must not use this project for any
+   unauthorized attack or illegal purpose. The user bears all direct or
+   indirect losses and legal liability arising from use of this project; the
+   author assumes no liability.
 
-本项目按“现状”提供，不附带任何明示或暗示的担保，包括但不限于适销性、
-特定用途适用性及不侵权的担保。
+   THIS PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.

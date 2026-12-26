@@ -1,21 +1,29 @@
-MIT License
+自定义许可证（Custom License）
 
 Copyright (c) 2026 Steve49047
+项目出处：https://github.com/Steve49047/fiberhome-sr1041d-vuln
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+一、允许的用途
+1. 允许个人学习、研究、测试等私人及非商业用途，可自由使用、复制、修改本项目。
+2. 允许在非商业项目中引用、修改和分发本项目。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+二、署名要求
+在任何情况下使用、复制、修改或分发本项目的全部或部分内容（包括代码、文档、
+固件及其衍生作品），均须保留作者署名并注明原始出处：
+  - 作者：Steve49047
+  - 出处：https://github.com/Steve49047/fiberhome-sr1041d-vuln
+  - 本许可证的完整副本须随副本或衍生作品一并提供。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+三、商业使用限制
+1. 未经作者事先书面授权，禁止将本项目用于任何商业用途，包括但不限于销售、
+   收费服务、商业产品集成、以营利为目的的分发或部署。
+2. 如需商业使用，须事先取得作者授权，并明确标注原始出处及作者信息。
+   必要时请联系作者获取授权。
+
+四、免责声明
+本项目仅供合法的安全研究与自有设备测试使用。使用者应自行确保其行为符合
+当地法律法规，不得用于任何未经授权的攻击或非法用途。因使用本项目造成的
+任何直接或间接损失、法律责任，均由使用者自行承担，作者不承担任何责任。
+
+本项目按“现状”提供，不附带任何明示或暗示的担保，包括但不限于适销性、
+特定用途适用性及不侵权的担保。

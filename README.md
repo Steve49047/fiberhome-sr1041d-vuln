@@ -192,4 +192,8 @@ echo '<粘贴 base64 输出>' | base64 -d | strings -a
 
 ## License
 
-MIT License，详见 [LICENSE](LICENSE)。
+自定义许可证，详见 [LICENSE](LICENSE)。
+
+- 允许私人及非商业使用、复制、修改和分发。
+- 使用、修改或分发时须保留作者署名并注明出处：`Steve49047`（https://github.com/Steve49047/fiberhome-sr1041d-vuln）。
+- 禁止未经作者授权的商业使用；如需商业使用，请先取得作者授权并注明出处。
